@@ -1,0 +1,220 @@
+/* Estilos de la página de Registro - Premium */
+.contenedor {
+    min-height: 100vh;
+    display: flex;
+}
+
+/* Panel Visual */
+.panelVisual {
+    flex: 1;
+    background: linear-gradient(160deg, #047857 0%, #059669 40%, #10b981 100%);
+    position: relative;
+    display: none;
+    overflow: hidden;
+}
+
+.panelVisual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1200&q=80') center/cover no-repeat;
+    opacity: 0.12;
+}
+
+.panelContenido {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100%;
+    padding: 4rem;
+    color: white;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.panelLogo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+}
+
+.panelLogo svg {
+    width: 44px;
+    height: 44px;
+}
+
+.panelLogoTexto {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.panelTitulo {
+    font-size: 3.25rem;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 1.5rem;
+    max-width: 440px;
+}
+
+.panelDescripcion {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    opacity: 0.9;
+    max-width: 400px;
+}
+
+/* Panel Formulario */
+.panelFormulario {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: white;
+    animation: fadeIn 0.6s ease-out;
+    overflow-y: auto;
+}
+
+.formularioWrapper {
+    width: 100%;
+    max-width: 420px;
+    padding: 1rem 0;
+}
+
+.logoMobile {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+    color: var(--verde-principal);
+}
+
+.logoMobile svg {
+    width: 36px;
+    height: 36px;
+}
+
+.logoMobileTexto {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--texto-principal);
+    letter-spacing: -0.5px;
+}
+
+.encabezado {
+    margin-bottom: 2rem;
+}
+
+.titulo {
+    font-size: 1.875rem;
+    font-weight: 800;
+    color: var(--texto-principal);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.subtitulo {
+    color: var(--texto-secundario);
+    font-size: 1rem;
+}
+
+.formulario {
+    margin-bottom: 1.5rem;
+}
+
+.filaDoble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+}
+
+.botonSubmit {
+    width: 100%;
+    margin-top: 0.75rem;
+}
+
+.divisor {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.divisor::before,
+.divisor::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--borde);
+}
+
+.divisorTexto {
+    font-size: 0.8125rem;
+    color: var(--texto-terciario);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+}
+
+.footer {
+    text-align: center;
+}
+
+.textoFooter {
+    color: var(--texto-secundario);
+    font-size: 0.9375rem;
+}
+
+.enlace {
+    color: var(--verde-principal);
+    font-weight: 600;
+    transition: color var(--trans-fast);
+}
+
+.enlace:hover {
+    color: var(--verde-hover);
+}
+
+/* Responsive */
+@media (min-width: 1024px) {
+    .panelVisual {
+        display: flex;
+    }
+
+    .logoMobile {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .panelFormulario {
+        padding: 1.5rem;
+    }
+
+    .titulo {
+        font-size: 1.625rem;
+    }
+
+    .filaDoble {
+        grid-template-columns: 1fr;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

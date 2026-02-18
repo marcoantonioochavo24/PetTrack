@@ -1,0 +1,52 @@
+/* Layout de la aplicación */
+.layout-app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--fondo);
+}
+
+.layout-contenido {
+    display: flex;
+    flex: 1;
+}
+
+.layout-main {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    width: 100%;
+    overflow-y: auto;
+}
+
+/* Spinner de carga */
+.cargando-app {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: var(--fondo);
+}
+
+.spinner-app {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--borde);
+    border-top-color: var(--verde-principal);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .layout-main {
+        padding: 1.25rem;
+        padding-bottom: 5rem;
+    }
+}

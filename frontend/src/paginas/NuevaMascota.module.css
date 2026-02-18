@@ -1,0 +1,537 @@
+.contenedor {
+    animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    padding-bottom: 6rem;
+}
+
+.formularioCard {
+    background: white;
+    border-radius: 32px;
+    box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    padding: 3.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.formularioCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #10b981, #3b82f6);
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.titulo {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+}
+
+.subtitulo {
+    color: #64748b;
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+/* Progreso Premium */
+.progreso {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 4rem;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.pasoProgreso {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.pasoProgreso:last-child {
+    flex: 0;
+}
+
+.circuloPaso {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: white;
+    border: 2px solid #e2e8f0;
+    color: #94a3b8;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 2;
+    position: relative;
+}
+
+.pasoActivo {
+    background: #10b981;
+    border-color: #10b981;
+    color: white;
+    box-shadow: 0 8px 16px -4px rgba(16, 185, 129, 0.4);
+    transform: scale(1.1);
+}
+
+.lineaPaso {
+    height: 3px;
+    background: #e2e8f0;
+    flex: 1;
+    margin: 0 10px;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.lineaActiva::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background: #10b981;
+    animation: slideLine 0.5s ease-out forwards;
+}
+
+@keyframes slideLine {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Formularios y Pasos */
+.pasoContainer {
+    animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.grupoFormulario {
+    margin-bottom: 1.5rem;
+}
+
+/* Especies */
+.campoEspecie {
+    margin-bottom: 2.5rem;
+}
+
+.labelEspecie {
+    display: block;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.gridEspecies {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.botonEspecie {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem 1rem;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.botonEspecie:hover {
+    border-color: #10b981;
+    background: #f0fdf4;
+    transform: translateY(-4px);
+}
+
+.especieActiva {
+    background: #ecfdf5;
+    border-color: #10b981;
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.2);
+}
+
+.iconoEspecie {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    border-radius: 20px;
+    transition: all 0.3s;
+    color: #94a3b8;
+}
+
+.especieActiva .iconoEspecie {
+    background: white;
+    color: #10b981;
+    transform: scale(1.1) rotate(5deg);
+}
+
+.botonEspecie svg {
+    width: 32px;
+    height: 32px;
+}
+
+.nombreEspecie {
+    font-weight: 700;
+    color: #475569;
+}
+
+.especieActiva .nombreEspecie {
+    color: #059669;
+}
+
+/* Radio Buttons Sexo */
+.campoRadio {
+    margin-top: 2rem;
+}
+
+.labelRadio {
+    display: block;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 1rem;
+}
+
+.opcionesRadio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.opcionRadio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.opcionRadio:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.radioActivo {
+    border-color: #3b82f6;
+    background: #eff6ff;
+    color: #2563eb;
+    box-shadow: 0 4px 10px -2px rgba(59, 130, 246, 0.2);
+}
+
+.opcionRadio input {
+    display: none;
+}
+
+/* Upload Section Premium */
+.contenedorFoto {
+    margin-bottom: 2rem;
+}
+
+.labelFoto {
+    display: block;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.areaFoto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 3rem;
+    border: 3px dashed #cbd5e1;
+    border-radius: 24px;
+    background-color: #f8fafc;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.areaFoto:hover,
+.areaFotoDrag {
+    border-color: #10b981;
+    background-color: #ecfdf5;
+}
+
+.placeholderFoto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #64748b;
+    pointer-events: none;
+    /* Para que el drag funcione mejor en el padre */
+}
+
+.iconoPlaceholder {
+    width: 80px;
+    height: 80px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.textoAyuda {
+    font-size: 0.875rem;
+    color: #94a3b8;
+    margin-top: 0.5rem;
+}
+
+.previewContainer {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.wrapperPreview {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+.previewImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid white;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+.botonEliminarFoto {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #ef4444;
+    color: white;
+    border: 3px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.botonEliminarFoto:hover {
+    transform: scale(1.1);
+    background-color: #dc2626;
+}
+
+.botonCambiarFoto {
+    padding: 0.75rem 1.5rem;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.botonCambiarFoto:hover {
+    border-color: #10b981;
+    color: #10b981;
+    transform: translateY(-1px);
+}
+
+.inputFotoOculto {
+    display: none;
+}
+
+/* Textarea y Checkbox */
+.campoTextarea {
+    margin-top: 1.5rem;
+}
+
+.campoTextarea label {
+    display: block;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.75rem;
+}
+
+.textarea {
+    width: 100%;
+    padding: 1.25rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    background: white;
+    font-family: inherit;
+    font-size: 1rem;
+    min-height: 120px;
+    transition: all 0.2s;
+    resize: vertical;
+}
+
+.textarea:focus {
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+.campoCheckbox {
+    margin-top: 1.5rem;
+}
+
+.labelCheckbox {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.labelCheckbox input {
+    display: none;
+}
+
+.checkboxCustom {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: white;
+}
+
+.labelCheckbox input:checked+.checkboxCustom {
+    background: #10b981;
+    border-color: #10b981;
+}
+
+.checkboxCustom::after {
+    content: '';
+    width: 12px;
+    height: 6px;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg) translate(1px, -1px);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.labelCheckbox input:checked+.checkboxCustom::after {
+    opacity: 1;
+}
+
+.labelCheckbox span:last-child {
+    font-weight: 500;
+    color: #334155;
+}
+
+/* Botones Navegación */
+.botones {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .contenedor {
+        padding: 1rem;
+    }
+
+    .formularioCard {
+        padding: 2rem;
+        border-radius: 24px;
+    }
+
+    .titulo {
+        font-size: 1.75rem;
+    }
+
+    .gridEspecies {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .botonEspecie {
+        flex-direction: row;
+        padding: 1rem;
+    }
+
+    .iconoEspecie {
+        width: 48px;
+        height: 48px;
+    }
+
+    .opcionesRadio {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,978 @@
+/* ============================================
+   PetTrack - Inicio / Home - Premium Design
+   ============================================ */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+}
+
+/* ============ SKELETON LOADING ============ */
+.skeletonHeader {
+    margin-bottom: 3rem;
+}
+
+.skeletonTitle {
+    width: 320px;
+    height: 44px;
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+}
+
+.skeletonSubtitle {
+    width: 220px;
+    height: 20px;
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+}
+
+.skeletonCard {
+    height: 120px;
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 28px;
+}
+
+.skeletonSection {
+    width: 180px;
+    height: 32px;
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+    margin: 2rem 0;
+}
+
+.skeletonPetCard {
+    height: 280px;
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 36px;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* ============ HEADER / GREETING ============ */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.headerLeft {
+    display: flex;
+    flex-direction: column;
+}
+
+.greetText {
+    font-size: 1.125rem;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.userName {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 0.625rem;
+}
+
+.headerSub {
+    font-size: 1rem;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+/* ============ STATS GRID ============ */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.statCard {
+    background: white;
+    border-radius: 24px;
+    padding: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.statCard:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.08);
+}
+
+.statGlow {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    opacity: 0.08;
+    transition: all 0.5s;
+    pointer-events: none;
+}
+
+.statCard:hover .statGlow {
+    opacity: 0.15;
+    transform: scale(1.5);
+}
+
+.statPets .statGlow {
+    background: #10b981;
+}
+
+.statAlerts .statGlow {
+    background: #f59e0b;
+}
+
+.statDate .statGlow {
+    background: #3b82f6;
+}
+
+.statIconWrap {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+}
+
+.statCard:hover .statIconWrap {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.statPets .statIconWrap {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    color: #10b981;
+}
+
+.statAlerts .statIconWrap {
+    background: linear-gradient(135deg, #fff7ed, #fed7aa);
+    color: #f59e0b;
+}
+
+.statDate .statIconWrap {
+    background: linear-gradient(135deg, #eff6ff, #bfdbfe);
+    color: #3b82f6;
+}
+
+.statIconWrap svg {
+    width: 28px;
+    height: 28px;
+}
+
+.statContent {
+    display: flex;
+    flex-direction: column;
+}
+
+.statValue {
+    font-size: 2.25rem;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+.statLabel {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 0.375rem;
+    letter-spacing: 0.75px;
+}
+
+.statPulse {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f59e0b;
+    animation: pulse 2s infinite;
+}
+
+/* ============ ALERT BANNER ============ */
+.alertBanner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, #fff7ed 0%, #fffbeb 100%);
+    border: 1px solid #fed7aa;
+    border-radius: 20px;
+    margin-bottom: 2.5rem;
+    animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.alertBannerIcon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 14px;
+    background: #fef3c7;
+    color: #f59e0b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.alertBannerIcon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.alertBannerContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.alertBannerContent strong {
+    font-size: 0.9375rem;
+    color: #92400e;
+    font-weight: 700;
+}
+
+.alertBannerContent span {
+    font-size: 0.8125rem;
+    color: #a16207;
+}
+
+.alertBannerBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.625rem 1.125rem;
+    background: white;
+    border: 1px solid #fbbf24;
+    border-radius: 12px;
+    color: #92400e;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.alertBannerBtn:hover {
+    background: #fef3c7;
+    transform: translateX(2px);
+}
+
+.alertBannerBtn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ============ SECTION HEADER ============ */
+.mainSection {
+    animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+}
+
+.sectionHeader h2 {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.petCount {
+    font-size: 0.8125rem;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.divider {
+    width: 50px;
+    height: 5px;
+    background: linear-gradient(90deg, #10b981, #3b82f6);
+    border-radius: 3px;
+}
+
+/* ============ PET CARDS GRID ============ */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: white;
+    border-radius: 32px;
+    padding: 2.25rem;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+    animation: cardIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 0.08s) both;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.1);
+    border-color: #10b98133;
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Delete button */
+.deleteAction {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    border: none;
+    background: #fff1f2;
+    color: #f43f5e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 10;
+    cursor: pointer;
+}
+
+.deleteAction svg {
+    width: 18px;
+    height: 18px;
+}
+
+.card:hover .deleteAction {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.deleteAction:hover {
+    background: #e11d48;
+    color: white;
+    transform: scale(1.1) rotate(3deg);
+}
+
+/* Card top */
+.cardTop {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.mascotaAvatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #f1f5f9;
+    position: relative;
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+}
+
+.card:hover .mascotaAvatar {
+    transform: scale(1.05);
+}
+
+/* FIX: Photo must show immediately, no opacity trick */
+.avatarImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.avatarFallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    color: #10b981;
+}
+
+.avatarFallback svg {
+    width: 40px;
+    height: 40px;
+}
+
+.mascotaBasics h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.25rem;
+}
+
+.mascotaBasics p {
+    color: #64748b;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Card info pills */
+.cardInfo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.infoPill {
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 0.75rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.card:hover .infoPill {
+    background: #f1f5f9;
+}
+
+.infoLabel {
+    font-size: 0.625rem;
+    color: #94a3b8;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.2rem;
+}
+
+.infoVal {
+    font-size: 0.875rem;
+    color: #334155;
+    font-weight: 700;
+}
+
+/* Card status */
+.cardStatus {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.statusInner {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.statusDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.alDia .statusDot {
+    background: #10b981;
+    box-shadow: 0 0 8px #10b98177;
+}
+
+.alDia {
+    color: #059669;
+}
+
+.pendiente .statusDot {
+    background: #f59e0b;
+    box-shadow: 0 0 8px #f59e0b77;
+}
+
+.pendiente {
+    color: #d97706;
+}
+
+.urgente .statusDot {
+    background: #ef4444;
+    box-shadow: 0 0 8px #ef444477;
+    animation: pulse 1.5s infinite;
+}
+
+.urgente {
+    color: #dc2626;
+}
+
+.vencida .statusDot {
+    background: #ef4444;
+    box-shadow: 0 0 8px #ef444477;
+}
+
+.vencida {
+    color: #dc2626;
+}
+
+.cardArrow {
+    color: #cbd5e1;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.3s ease;
+}
+
+.cardArrow svg {
+    width: 20px;
+    height: 20px;
+}
+
+.card:hover .cardArrow {
+    opacity: 1;
+    transform: translateX(0);
+    color: inherit;
+}
+
+/* ============ ADD CARD ============ */
+.addCard {
+    border: 2px dashed #e2e8f0;
+    border-radius: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    min-height: 260px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: transparent;
+}
+
+.addCard:hover {
+    border-color: #10b981;
+    background: #f0fdf4;
+    transform: translateY(-6px);
+}
+
+.addCardInner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.addCardIcon {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    background: #f1f5f9;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.addCard:hover .addCardIcon {
+    background: #d1fae5;
+    color: #10b981;
+    transform: rotate(90deg);
+}
+
+.addCardIcon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.addCardInner span {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #94a3b8;
+    transition: color 0.3s;
+}
+
+.addCard:hover .addCardInner span {
+    color: #059669;
+}
+
+/* ============ EMPTY STATE ============ */
+.emptyState {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 36px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+}
+
+.emptyIllustration {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 2.5rem;
+}
+
+.emptyCircle {
+    position: absolute;
+    inset: 20px;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: breathe 4s ease-in-out infinite;
+    z-index: 2;
+}
+
+.emptyPaw {
+    color: #10b981;
+    width: 60px;
+    height: 60px;
+}
+
+.emptyPaw svg {
+    width: 100%;
+    height: 100%;
+}
+
+.emptyOrbit {
+    position: absolute;
+    inset: 0;
+    animation: orbit 16s linear infinite;
+}
+
+.orbitDot {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.emptyTitle {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.75rem;
+}
+
+.emptyText {
+    color: #64748b;
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 440px;
+    margin: 0 auto 2rem;
+}
+
+.emptyBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.125rem 2.25rem;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    border-radius: 18px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px -5px rgba(16, 185, 129, 0.4);
+    margin-bottom: 3rem;
+}
+
+.emptyBtn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.emptyBtn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.5);
+}
+
+.emptyFeatures {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    max-width: 600px;
+    margin: 0 auto;
+    padding-top: 2.5rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.emptyFeature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.featureIcon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    border-radius: 16px;
+    color: #64748b;
+    transition: all 0.3s;
+    border: 1px solid #f1f5f9;
+}
+
+.featureIcon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.emptyFeature:hover .featureIcon {
+    transform: translateY(-4px) scale(1.05);
+    background: #ecfdf5;
+    color: #10b981;
+    border-color: #d1fae5;
+    box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.2);
+}
+
+.emptyFeature p {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 700;
+}
+
+/* ============ MODAL ============ */
+.modalBody {
+    padding: 1rem 0;
+    text-align: center;
+}
+
+.modalBody p {
+    color: #334155;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.modalWarning {
+    color: #f43f5e !important;
+    font-size: 0.875rem !important;
+    font-weight: 700;
+    margin-top: 1rem;
+    background: #fff1f2;
+    padding: 0.75rem;
+    border-radius: 12px;
+}
+
+.modalActions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.modalActions button {
+    flex: 1;
+    padding: 0.875rem;
+    border-radius: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.875rem;
+}
+
+.modalBtnCancel {
+    background: #f1f5f9;
+    color: #64748b;
+    border: none;
+}
+
+.modalBtnCancel:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.modalBtnDelete {
+    background: #f43f5e;
+    color: white;
+    border: none;
+    box-shadow: 0 6px 16px -4px rgba(244, 63, 94, 0.4);
+}
+
+.modalBtnDelete:hover {
+    background: #e11d48;
+    transform: translateY(-2px);
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes breathe {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes orbit {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+    .container {
+        padding: 1.5rem 1rem 6rem;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .userName {
+        font-size: 2.25rem;
+    }
+
+    .statsGrid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .card {
+        padding: 1.75rem;
+        border-radius: 24px;
+    }
+
+    .alertBanner {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+
+    .emptyFeatures {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .addCard {
+        min-height: 160px;
+    }
+
+    .sectionHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .userName {
+        font-size: 1.75rem;
+    }
+
+    .card {
+        padding: 1.5rem;
+    }
+
+    .mascotaAvatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 20px;
+    }
+
+    .mascotaBasics h3 {
+        font-size: 1.25rem;
+    }
+}

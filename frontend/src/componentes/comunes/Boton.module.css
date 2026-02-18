@@ -1,0 +1,82 @@
+/* Estilos del componente Botón - Premium */
+.boton {
+    padding: 0.875rem 2rem;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-width: 140px;
+    position: relative;
+    letter-spacing: 0.3px;
+}
+
+.boton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Variante primaria */
+.primario {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.45);
+}
+
+.primario:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 16px 32px -8px rgba(16, 185, 129, 0.5);
+}
+
+.primario:active:not(:disabled) {
+    transform: translateY(-1px) scale(1);
+    box-shadow: 0 4px 12px -4px rgba(16, 185, 129, 0.4);
+}
+
+/* Variante secundaria */
+.secundario {
+    background: white;
+    color: #475569;
+    border: 2px solid #e2e8f0;
+}
+
+.secundario:hover:not(:disabled) {
+    border-color: #10b981;
+    color: #10b981;
+    background: #f0fdf4;
+    transform: translateY(-2px);
+}
+
+/* Variante peligro */
+.peligro {
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    color: white;
+    box-shadow: 0 8px 20px -6px rgba(244, 63, 94, 0.45);
+}
+
+.peligro:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 16px 32px -8px rgba(244, 63, 94, 0.5);
+}
+
+/* Spinner de carga */
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

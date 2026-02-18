@@ -1,0 +1,125 @@
+/* Header Premium */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    background: white;
+    border-bottom: 1px solid var(--borde);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--sombra-xs);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--texto-principal);
+}
+
+.logo svg {
+    width: 28px;
+    height: 28px;
+    color: var(--verde-principal);
+}
+
+.logoTexto {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logoTexto span {
+    color: var(--verde-principal);
+}
+
+.acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radio-full);
+    transition: background var(--trans-fast);
+    cursor: pointer;
+}
+
+.usuario:hover {
+    background: var(--fondo-hover);
+}
+
+.usuarioAvatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--verde-suave);
+}
+
+.usuarioAvatarDefault {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--verde-suave), var(--acento-suave));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--verde-principal);
+}
+
+.usuarioAvatarDefault svg {
+    width: 20px;
+    height: 20px;
+}
+
+.usuarioNombre {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+}
+
+.botonLogout {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-md);
+    background: white;
+    color: var(--texto-secundario);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--trans-fast);
+}
+
+.botonLogout:hover {
+    background: var(--error-suave);
+    border-color: var(--error);
+    color: var(--error);
+}
+
+.botonLogout svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header {
+        padding: 0 1rem;
+    }
+
+    .usuarioNombre {
+        display: none;
+    }
+}
